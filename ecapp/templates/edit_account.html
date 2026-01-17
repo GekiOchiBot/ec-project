@@ -1,0 +1,163 @@
+<!-- 自分のアカウント見るときのhtml -->
+{% extends 'navbar.html' %} {% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    {% block head %}
+    <title>アカウント</title>
+    <link href="{% static 'ecapp/account.css' %}" rel="stylesheet" />
+    {% endblock head %}
+  </head>
+  <body>
+    {% block content %}
+    <form
+      method="post"
+      enctype="multipart/form-data"
+      action="{% url 'edit_profile' object.pk %}"
+      id="form"
+    >
+      {% csrf_token %}
+      <!-- 非表示の file input -->
+      <input
+        type="text"
+        name="form_data_type"
+        style="display: none"
+        value="image_data"
+      />
+      <input
+        id="profile_image_input"
+        type="file"
+        accept="image/png, image/jpeg"
+        name="profile_image_data"
+        style="display: none"
+      />
+    </form>
+    <form
+      method="post"
+      enctype="multipart/form-data"
+      action="{% url 'edit_profile' object.pk %}"
+    >
+      {% csrf_token %}
+      <input
+        type="text"
+        name="form_data_type"
+        style="display: none"
+        value="user_data"
+      />
+      <ul class="list-group list-group-flush text-center w-75 mx-auto">
+        <li class="list-group-item"><h2>プロフィール</h2></li>
+        <li class="list-group-item">
+          <div class="d-flex align-items-center justify-content-between">
+            <!-- 真ん中に置くために左右スペースを作る -->
+            <div class="flex-grow-1 d-flex justify-content-center">
+              <div class="d-flex flex-column w-50 gap-2">
+                <h4 class="text-start">名前</h4>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="名前を入力"
+                  value="{{ object.username }}"
+                  name="username_data"
+                />
+                <h4 class="text-start">Emailアドレス</h4>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Emailアドレスを入力"
+                  value="{{ object.email }}"
+                  name="email_data"
+                />
+                <h4 class="text-start">電話番号</h4>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="電話番号を入力"
+                  value="{{ object.phone_number }}"
+                  name="phone_number_data"
+                />
+              </div>
+            </div>
+
+            <!-- プロフィール画像（右寄せ） -->
+            <div class="ms-3 text-center">
+              {% if object.profile_image %}
+              <a href="#" class="no-image mt-4" id="profile_image_button">
+                <img
+                  class="main"
+                  src="{{ object.profile_image.url }}"
+                  alt="プロフィール画像"
+                />
+                <img
+                  class="hover"
+                  src="/image/profile_images/icon_hover_image.png"
+                  alt="ホバー画像"
+                />
+              </a>
+              {% else %}
+              <a href="#" class="no-image mt-4" id="profile_image_button">
+                <img
+                  class="main"
+                  src="/image/profile_images/no_image.png"
+                  alt="プロフィール画像"
+                />
+                <img
+                  class="hover"
+                  src="/image/profile_images/icon_hover_image.png"
+                  alt="ホバー画像"
+                />
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </li>
+
+        <li class="list-group-item">
+          <div>
+            <a class="btn btn-primary" href="{% url 'account' object.pk %}"
+              >キャンセル</a
+            >
+            <input class="btn btn-primary" type="submit" value="保存" />
+            {% if object.profile_image %}
+            <input
+              class="btn btn-danger ms-5 delete-image-btn"
+              type="button"
+              id="delete_image"
+              value="画像を消去"
+            />
+            {% else %}
+            <input
+              class="btn btn-danger ms-5 delete-image-btn"
+              type="button"
+              id="delete_image"
+              value="画像を消去"
+              style="display:none;"
+            />
+            {% endif %}
+          </div>
+        </li>
+      </ul>
+    </form>
+
+    <!-- Bootstrap JS（必須） -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Popoverを有効化 -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const fileInput = document.getElementById("profile_image_input");
+        const imageButton = document.getElementById("profile_image_button");
+        const form = document.getElementById("form");
+        const delete_image_button = document.getElementById("delete_image");
+
+        // 画像クリック → ファイル選択
+        imageButton.addEventListener("click", () => fileInput.click());
+        delete_image_button.addEventListener("click", () => form.submit());
+        fileInput.addEventListener("change", () => {
+          form.submit();
+        });
+      });
+    </script>
+    {% endblock content %}
+  </body>
+</html>

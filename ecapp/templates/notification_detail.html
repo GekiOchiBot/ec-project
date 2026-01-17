@@ -1,0 +1,64 @@
+{% extends 'navbar.html' %} {% load static %}
+
+{% block head %}
+<title>通知詳細 | {{ object.title }}</title>
+<link href="{% static 'ecapp/account.css' %}" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    .notification-card {
+        max-width: 600px;
+        margin: 50px auto;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+    .notification-header {
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+    }
+    .notification-body {
+        padding: 30px;
+        line-height: 1.8;
+        color: #444;
+    }
+    .notification-meta {
+        font-size: 0.85rem;
+        color: #888;
+        margin-bottom: 10px;
+    }
+    .btn-back {
+        border-radius: 20px;
+        padding: 8px 25px;
+        transition: 0.3s;
+    }
+</style>
+{% endblock head %}
+
+{% block content %}
+<div class="container">
+    <div class="card notification-card">
+        <div class="notification-header text-center">
+            <div class="mb-3">
+                <i class="fas fa-bell fa-2x text-primary"></i>
+            </div>
+            <div class="notification-meta">
+                {# もしモデルに作成日時があれば表示 #}
+                <i class="far fa-clock"></i> {{ object.created_at|date:"Y/m/d H:i" }}
+            </div>
+            <h2 class="h4 fw-bold">{{ object.title }}</h2>
+        </div>
+        
+        <div class="notification-body">
+            <p>{{ object.message|linebreaksbr }}</p>
+        </div>
+
+        <div class="card-footer bg-white border-0 text-center pb-4">
+            <a href="{% url 'notification_list' user.pk %}" class="btn btn-outline-secondary btn-back">
+                <i class="fas fa-arrow-left me-1"></i> 戻る
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

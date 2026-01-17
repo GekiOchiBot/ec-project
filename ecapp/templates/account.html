@@ -1,0 +1,91 @@
+<!-- 自分のアカウント見るときのhtml -->
+{% extends 'navbar.html' %} {% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    {% block head %}
+    <title>アカウント</title>
+    <link href="{% static 'ecapp/account.css' %}" rel="stylesheet" />
+    {% endblock head %}
+  </head>
+  <body>
+    {% block content %}
+    <div style="position: relative; display: flex; justify-content: center">
+      <!-- リスト -->
+      <div
+        class="overflow-y-auto"
+        style="position: absolute; left: 0; top: 5%; width: 30%"
+      >
+        <ul class="list-group list-group-flush">
+          <a class="list-group-item ms-3" href="{% url 'good_list' user.pk %}">いいね一覧</a>
+          <a class="list-group-item ms-3" href="{% url 'selling_list' user.pk %}">出品一覧</a>
+        </ul>
+      </div>
+
+      <!-- アカウント情報（中央固定） -->
+      <div
+        class="card mt-5 d-flex align-items-center"
+        style="width: 18rem; height: 18rem"
+      >
+        {% if object.profile_image %}
+        <span
+          class="d-inline-block"
+          tabindex="0"
+          data-bs-toggle="popover"
+          data-bs-trigger="hover focus"
+          data-bs-content="<a class='btn btn-outline-dark' href='{% url "edit_account" object.pk %}'>change profile</button>"
+        >
+          <button
+            type="button"
+            class="mt-4"
+            style="background-color: white; border: 0"
+          >
+            <img
+              class="profile-image"
+              src="{{ object.profile_image.url }}"
+              alt="プロフィール画像"
+            />
+          </button>
+        </span>
+
+        {% else %}
+        <a href="{% url 'edit_account' user.pk %}" class="no-image mt-4">
+          <img
+            class="main"
+            src="/image/profile_images/no_image.png"
+            alt="プロフィール画像"
+          />
+          <img
+            class="hover"
+            src="/image/profile_images/icon_hover_image.png"
+            alt="ホバー画像"
+          />
+        </a>
+        {% endif %}
+        <div class="card-body text-center">
+          <h2>{{ object.username }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS（必須） -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Popoverを有効化 -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const popoverTriggerList = document.querySelectorAll(
+          '[data-bs-toggle="popover"]'
+        );
+        [...popoverTriggerList].map(
+          (el) =>
+            new bootstrap.Popover(el, {
+              html: true
+            })
+        );
+      });
+    </script>
+    {% endblock content %}
+  </body>
+</html>

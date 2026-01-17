@@ -1,0 +1,86 @@
+{% extends 'navbar.html' %} {% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    {% block head %}
+    <title>出品一覧</title>
+    <link href="{% static 'ecapp/account.css' %}" rel="stylesheet" />
+    {% endblock head %}
+  </head>
+  <body>
+    {% block content %}
+    <div class="container text-center">
+      {% if not page_obj %} 
+      <h3 class="mt-5">まだ出品していません</h3>
+      {% else %}
+      <div class="row row-cols-4">
+        {% for item in page_obj %}
+        <a
+          class="card col ms-3 mt-3"
+          style="
+            width: 18rem;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+          "
+          href="{% url 'product_view' item.pk %}"
+        >
+          <div class="image-wrapper" style="position: relative">
+            <img
+              src="{{ item.product_image.url }}"
+              class="card-img-top"
+              alt="product image"
+            />
+            <!-- 左下の価格ラベル -->
+            <div class="price-label">¥{{ item.price }}</div>
+          </div>
+
+          <div class="card-body">
+            <h5 class="card-title">{{ item.name }}</h5>
+            <p class="card-text">{{ item.description }}</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <nav aria-label="Page navigation example">
+      <ul class="pagination justify-content-center mt-5">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a
+            class="page-link"
+            href="?page={{ page_obj.previous_page_number }}"
+            aria-label="Previous"
+          >
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+        {% endif %} {% with ''|center:page_obj.paginator.num_pages as range %}
+        {% for _ in range %} {% if forloop.counter == page_obj.number %}
+        <li class="page-item active" aria-current="page">
+          <span class="page-link">{{ forloop.counter }}</span>
+        </li>
+        {% else %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ forloop.counter }}"
+            >{{ forloop.counter }}</a
+          >
+        </li>
+        {% endif %} {% endfor %} {% endwith %} {% if page_obj.has_next %}
+        <li class="page-item">
+          <a
+            class="page-link"
+            href="?page={{ page_obj.next_page_number }}"
+            aria-label="Next"
+          >
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endblock content %}
+  </body>
+</html>

@@ -1,0 +1,34 @@
+{% extends 'navbar.html' %} {% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    {% block head %}
+    <title>いいね一覧</title>
+    <link href="{% static 'ecapp/account.css' %}" rel="stylesheet" />
+    {% endblock head %}
+  </head>
+  <body>
+    {% block content %}
+    <div class="container text-center">
+      <h2>通知</h2>
+      <ol class="list-group list-group-numbered">
+        {% for item in object_list %}
+        <a
+          href="{% url 'notification_detail' item.pk %}"
+          class="list-group-item d-flex justify-content-between align-items-start"
+        >
+          <div class="ms-2 me-auto">
+            <div class="fw-bold">{{item.title}}</div>
+            {{item.message}}
+          </div>
+          {% if not item.is_read %}
+          <span class="badge bg-primary rounded-pill">未読</span>
+          {% endif %}
+        </a>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endblock content %}
+  </body>
+</html>

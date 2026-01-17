@@ -1,0 +1,65 @@
+<!-- 自分のアカウント見るときのhtml -->
+{% extends 'navbar.html' %} {% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    {% block head %}
+    <title>アカウント</title>
+    <link href="{% static 'ecapp/account.css' %}" rel="stylesheet" />
+    {% endblock head %}
+  </head>
+  <body>
+    {% block content %}
+    <div class="bg-white border-0 ms-4 mt-2 pb-4">
+      <a
+        href="javascript:history.back()"
+        class="btn btn-outline-secondary btn-back"
+      >
+        <i class="fas fa-arrow-left me-1"></i> 戻る
+      </a>
+    </div>
+    
+    <div style="position: relative; display: flex; justify-content: center">
+      <!-- リスト -->
+      <div
+        class="overflow-y-auto"
+        style="position: absolute; left: 0; top: 5%; width: 30%"
+      >
+        <ul class="list-group list-group-flush">
+          <a class="list-group-item ms-3" href="{% url 'good_list' object.pk %}"
+            >いいね一覧</a
+          >
+          <a class="list-group-item ms-3" href="{% url 'selling_list' object.pk %}">出品一覧</a>
+        </ul>
+      </div>
+
+      <!-- アカウント情報（中央固定） -->
+      <div
+        class="card mt-5 d-flex align-items-center"
+        style="width: 18rem; height: 18rem"
+      >
+        {% if object.profile_image %}
+        <img
+          class="profile-image mt-4"
+          src="{{ object.profile_image.url }}"
+          alt="プロフィール画像"
+        />
+
+        {% else %}
+        <div class="no-image mt-4">
+          <img
+            class="main"
+            src="/image/profile_images/no_image.png"
+            alt="プロフィール画像"
+          />
+        </div>
+        {% endif %}
+        <div class="card-body text-center">
+          <h2>{{ object.username }}</h2>
+        </div>
+      </div>
+    </div>
+    {% endblock content %}
+  </body>
+</html>

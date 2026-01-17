@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    {% block head %} {% endblock head %}
+  </head>
+  <body>
+    {% block header %}
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <div class="nav">
+          <a class="navbar-brand" href="{% url 'home' %}">Home</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <form class="d-flex" role="search" method="get">
+            <input
+              class="form-control me-2" name="query" value="{{ request.GET.query }}" type="text"
+            />
+            <button class="btn btn-outline-success" type="submit">
+              Search
+            </button>
+          </form>
+        </div>
+        <ul class="navbar-nav justify-content-end">
+          {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'notification_list' user.pk %}">
+              <img
+                src="/image/profile_images/bellmark.png"
+                alt="通知"
+                style="width: 30px"
+              />
+            </a>
+          </li>
+
+          <button class="btn btn-outline-danger" onclick="window.location.href='{% url "list_product" %}'">
+            出品する
+          </button>
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'account' user.pk %}"
+              >アカウント</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'logout' %}">ログアウト</a>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login' %}">ログイン</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'signup' %}">会員登録</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+    {% endblock header %} {% block content %} {% endblock content %}
+  </body>
+</html>
